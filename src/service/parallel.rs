@@ -26,8 +26,8 @@ impl CpuSemaphore {
         Self(Arc::new(Semaphore::new(concurrency_limit)))
     }
 
-    pub fn get(&self) -> CpuSemaphore {
-        Self(Arc::clone(&self.0))
+    pub fn get(&self) -> Arc<Semaphore> {
+        Arc::clone(&self.0)
     }
 }
 
